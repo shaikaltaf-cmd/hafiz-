@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HabitZen - Modern Habit Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <h1 class="logo-text">Habit Tracker</h1>
+                </div>
+                <div class="header-actions">
+                    <button id="themeToggle" class="action-btn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h2 class="hero-title">Transform Your Life, One Habit at a Time</h2>
+                    <p class="hero-subtitle">Build lasting habits with our intuitive tracking system</p>
+                </div>
+                
+                <!-- Quick Add -->
+                <div class="quick-add">
+                    <div class="add-form">
+                        <input type="text" id="habitInput" placeholder="Enter new habit..." class="habit-input">
+                        <select id="categorySelect" class="category-select">
+                            <option value="health">🏃‍♂️ Health</option>
+                            <option value="productivity">⚡ Productivity</option>
+                            <option value="learning">📚 Learning</option>
+                            <option value="mindfulness">🧘‍♀️ Mindfulness</option>
+                            <option value="social">👥 Social</option>
+                            <option value="other">✨ Other</option>
+                        </select>
+                        <button id="addBtn" class="add-button">
+                            <i class="fas fa-plus"></i>
+                            Add Habit
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Grid -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card primary">
+                        <div class="stat-icon">
+                            <i class="fas fa-list-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalHabits">0</h3>
+                            <p>Total Habits</p>
+                        </div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="completedToday">0</h3>
+                            <p>Completed Today</p>
+                        </div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="streakCount">0</h3>
+                            <p>Best Streak</p>
+                        </div>
+                    </div>
+                    <div class="stat-card info">
+                        <div class="stat-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="completionRate">0%</h3>
+                            <p>Success Rate</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Content Grid -->
+            <div class="content-grid">
+                <!-- Left Column -->
+                <div class="left-column">
+                    <!-- Filters -->
+                    <div class="filter-section">
+                        <h3 class="section-title">Categories</h3>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-filter="all">
+                                <i class="fas fa-th"></i>
+                                All
+                            </button>
+                            <button class="filter-btn" data-filter="health">
+                                <i class="fas fa-heartbeat"></i>
+                                Health
+                            </button>
+                            <button class="filter-btn" data-filter="productivity">
+                                <i class="fas fa-bolt"></i>
+                                Work
+                            </button>
+                            <button class="filter-btn" data-filter="learning">
+                                <i class="fas fa-graduation-cap"></i>
+                                Learn
+                            </button>
+                            <button class="filter-btn" data-filter="mindfulness">
+                                <i class="fas fa-leaf"></i>
+                                Mind
+                            </button>
+                            <button class="filter-btn" data-filter="social">
+                                <i class="fas fa-users"></i>
+                                Social
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Progress Chart -->
+                    <div class="progress-section">
+                        <h3 class="section-title">Today's Progress</h3>
+                        <div class="progress-chart">
+                            <div class="circular-progress">
+                                <div class="progress-ring" id="progressRing">
+                                    <div class="progress-center">
+                                        <span class="progress-percentage" id="progressPercentage">0%</span>
+                                        <span class="progress-label">Complete</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="progress-details">
+                                <div class="progress-item">
+                                    <span class="progress-dot completed"></span>
+                                    <span id="completedHabits">0</span> Completed
+                                </div>
+                                <div class="progress-item">
+                                    <span class="progress-dot pending"></span>
+                                    <span id="pendingHabits">0</span> Remaining
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievements -->
+                    <div class="achievements-section">
+                        <h3 class="section-title">Achievements</h3>
+                        <div id="achievementsList" class="achievements-list"></div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="right-column">
+                    <!-- Habits List -->
+                    <div class="habits-section">
+                        <div class="section-header">
+                            <h3 class="section-title">Your Habits</h3>
+                            <button id="resetBtn" class="reset-btn">
+                                <i class="fas fa-refresh"></i>
+                                Reset
+                            </button>
+                        </div>
+                        <div id="habitsList" class="habits-container"></div>
+                    </div>
+
+                    <!-- Calendar -->
+                    <div class="calendar-section">
+                        <div class="calendar-header">
+                            <h3 class="section-title">Weekly Overview</h3>
+                            <div class="calendar-nav">
+                                <button id="prevMonth" class="nav-btn">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <span id="currentMonth" class="current-period">This Week</span>
+                                <button id="nextMonth" class="nav-btn">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="weekCalendar" class="calendar-grid"></div>
+                        
+                        <div class="monthly-calendar">
+                            <h4 class="calendar-title">Monthly View</h4>
+                            <div id="monthCalendar" class="month-grid"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Hidden Elements -->
+    <input type="file" id="importFile" accept=".json" style="display: none;">
+    
+    <!-- Loading -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
